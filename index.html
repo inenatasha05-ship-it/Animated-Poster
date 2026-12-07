@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Лавка утраченного облика</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="stylesheets/style.css" />
   </head>
 
   <body>
@@ -54,6 +54,16 @@
           />
         </div>
       </section>
+      <section class="wolf-scene">
+        <svg width="0" height="0">
+          <filter id="wolf-color">
+            <feFlood flood-color="#000000" result="color" />
+            <feComposite in="color" in2="SourceAlpha" operator="in" />
+          </filter>
+        </svg>
+
+        <img src="images/wolf.png" alt="Волк" class="wolf-image" />
+      </section>
       <section class="pink-story-panel">
         <div class="story-text">
           Создай новую<br />
@@ -62,7 +72,7 @@
       </section>
       <section class="green-secret-panel">
         <div class="secret-title">ТАЙНА</div>
-        <div class="secret-subtitle">ПРЕВРАЩЕНИЯ</div>
+        <div class="secret-subtitle">ПРЕВРАЩЕНИЯ.</div>
       </section>
     </main>
   </body>

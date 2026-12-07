@@ -1,0 +1,277 @@
+*
+  =====================================
+  АНИМАЦИЯ
+  ЗВЁЗД
+  =====================================
+  */
+  .star-one {
+  color: #43ff00;
+  animation: star-one-colors 6s ease-in-out infinite;
+}
+
+.star-two {
+  color: #d900ff;
+  animation: star-two-colors 6s ease-in-out infinite;
+}
+
+.star-three {
+  color: #eaff00;
+  animation: star-three-colors 6s ease-in-out infinite;
+}
+
+/* ПЕРВАЯ ЗВЕЗДА */
+
+@keyframes star-one-colors {
+  0%,
+  100% {
+    color: #43ff00;
+  }
+  33.33% {
+    color: #eaff00;
+  }
+  66.66% {
+    color: #d900ff;
+  }
+}
+
+/* ВТОРАЯ ЗВЕЗДА */
+
+@keyframes star-two-colors {
+  0%,
+  100% {
+    color: #d900ff;
+  }
+  33.33% {
+    color: #43ff00;
+  }
+  66.66% {
+    color: #eaff00;
+  }
+}
+
+/* ТРЕТЬЯ ЗВЕЗДА */
+
+@keyframes star-three-colors {
+  0%,
+  100% {
+    color: #eaff00;
+  }
+  33.33% {
+    color: #d900ff;
+  }
+  66.66% {
+    color: #43ff00;
+  }
+}
+
+/* =====================================
+   БЕГУЩИЙ КОТ
+===================================== */
+
+.cat-runner {
+  animation: cat-run 12s linear infinite;
+}
+
+.running-cat {
+  animation: cat-spin 4s linear infinite;
+}
+
+@keyframes cat-run {
+  0% {
+    left: -30%;
+    top: 55%;
+  }
+
+  48% {
+    left: 100%;
+    top: 55%;
+  }
+
+  50% {
+    left: 100%;
+    top: 5%;
+  }
+
+  98% {
+    left: -30%;
+    top: 5%;
+  }
+
+  100% {
+    left: -30%;
+    top: 55%;
+  }
+}
+
+@keyframes cat-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================
+   БЕГУЩАЯ СТРОКА
+===================================== */
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-run 10s linear infinite;
+}
+
+.marquee span {
+  display: block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-right: 3cqw;
+}
+
+@keyframes marquee-run {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =====================================
+   НАВЕДЕНИЕ НА ТИПОГРАФИКУ
+===================================== */
+
+.title-line {
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+.title-line:hover {
+  color: #ff2929;
+
+  text-shadow:
+    0 0 7px #ff0000,
+    0 0 16px #ff0000,
+    0 0 28px #ff0000;
+}
+
+/* =====================================
+   НАВЕДЕНИЕ НА РОЗОВУЮ ПАНЕЛЬ
+===================================== */
+
+.pink-story-panel {
+  transition: background-color 0.3s ease;
+}
+
+.story-text {
+  transition: color 0.3s ease;
+}
+
+.pink-story-panel:hover {
+  background-color: #ffffff;
+}
+
+.pink-story-panel:hover .story-text {
+  color: #8500d4;
+}
+
+/* =====================================
+   НАВЕДЕНИЕ НА ЗЕЛЁНУЮ ПАНЕЛЬ
+===================================== */
+
+.green-secret-panel {
+  transition: background-color 0.3s ease;
+}
+
+.secret-title,
+.secret-subtitle {
+  transition: color 0.3s ease;
+}
+
+.green-secret-panel:hover {
+  background-color: #fff;
+}
+
+.green-secret-panel:hover .secret-title,
+.green-secret-panel:hover .secret-subtitle {
+  color: #00d000;
+}
+
+/* =====================================
+   АНИМАЦИЯ ВОЛКА
+===================================== */
+
+.wolf-scene {
+  animation: background-colors 3s steps(1, end) infinite;
+}
+
+.wolf-scene::before {
+  animation: moon-colors 3s steps(1, end) infinite;
+}
+
+#wolf-color feFlood {
+  animation: wolf-colors 3s steps(1, end) infinite;
+}
+
+/* СМЕНА ЦВЕТА ФОНА */
+
+@keyframes background-colors {
+  0%,
+  100% {
+    background-color: #303030;
+  }
+
+  33.333% {
+    background-color: #ff0000;
+  }
+
+  66.666% {
+    background-color: #000000;
+  }
+}
+
+/* СМЕНА ЦВЕТА ЛУНЫ */
+
+@keyframes moon-colors {
+  0%,
+  100% {
+    background-color: #ff0000;
+  }
+
+  33.333% {
+    background-color: #000000;
+  }
+
+  66.666% {
+    background-color: #303030;
+  }
+}
+
+/* СМЕНА ЦВЕТА ВОЛКА */
+
+@keyframes wolf-colors {
+  0%,
+  100% {
+    flood-color: #000000;
+  }
+
+  33.333% {
+    flood-color: #303030;
+  }
+
+  66.666% {
+    flood-color: #ff0000;
+  }
+}
+
+/* УСКОРЕНИЕ ПРИ НАВЕДЕНИИ */
+
+.wolf-scene:hover,
+.wolf-scene:hover::before,
+.wolf-scene:hover .wolf-image {
+  animation-duration: 0.6s;
+}
