@@ -88,11 +88,12 @@
 
 Веб-плакат опубликован с помощью GitHub Pages.
 
-[Открыть веб-плакат](ССЫЛКА_НА_GITHUB_PAGES)
+[https://inenatasha05-ship-it.github.io/Animated-Poster/](ССЫЛКА_НА_GITHUB_PAGES)
+[https://github.com/inenatasha05-ship-it/Animated-Poster.git] (ССЫЛКА*НА*РЕПОЗИТОРИЙ)
 
 ## Автор
 
-Наталья
+Иванова Наталья
 
 НИУ ВШЭ, Факультет креативных индустрий.
 
