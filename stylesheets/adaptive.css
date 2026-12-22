@@ -1,87 +1,101 @@
-/* Планшет */
+/* ПЛАНШЕТ И ДЕСКТОП */
+/* Отдельных изменений нет.
+   Композиция сохраняется за счёт vw и процентов. */
 
-@media (max-width: 1024px) {
-  .hero {
-    height: 70vw;
-  }
-
-  .hero-title {
-    font-size: 9vw;
-  }
-
-  .cat {
-    width: 55%;
-  }
-}
-
-/* Мобильная версия */
+/* МОБИЛЬНАЯ ВЕРСИЯ */
 
 @media (max-width: 600px) {
+  /* =========================
+       ПЕРВЫЙ ЭКРАН
+    ========================= */
+
   .hero {
-    height: 100vw;
+    height: 106vw;
   }
 
   .hero-title {
-    top: 4%;
-    left: 3.5%;
+    top: 2%;
+    left: 2%;
     transform: none;
-    font-size: 7.5vw;
+    font-size: 8vw;
     font-weight: 400;
-    line-height: 1.05;
+    line-height: 1.02;
   }
 
-  .star {
+  .first-screen .star {
     width: 100%;
-    top: 8%;
+    top: 0;
     left: 0;
+    animation-name: mobileStarMove;
   }
 
   .cat {
     width: 58%;
-    height: 70%;
-    top: auto;
-    bottom: 0;
+    height: 62%;
     right: 21%;
+    top: auto;
+    bottom: 18%;
   }
 
   .cat img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    object-position: center bottom;
+    object-position: center;
   }
 
+  .first-screen > .marquee {
+    display: none;
+  }
+
+  @keyframes mobileStarMove {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    50% {
+      transform: translateX(7vw);
+    }
+  }
+
+  /* =========================
+       БЕГУЩИЕ СТРОКИ
+    ========================= */
+
   .marquee {
-    padding: 2vw 0;
+    padding: 2.4vw 0;
   }
 
   .marquee-track span {
-    font-size: 6vw;
+    font-size: 4.7vw;
+    line-height: 1.15;
   }
-}
-/* =========================
-   АДАПТИВ ВТОРОГО ЭКРАНА
-========================= */
 
-@media (max-width: 600px) {
+  /* =========================
+       ВТОРОЙ ЭКРАН
+    ========================= */
+
   .second-grid {
+    width: 100%;
     height: auto;
     display: grid;
+    background: #1e1e1e;
 
-    grid-template-columns: 54% 46%;
+    grid-template-columns: 2% 41.2% 10.8% 44% 2%;
 
     grid-template-areas:
-      "cat cat"
-      "pink green"
-      "potions potions"
-      "wolf wolf"
-      "eyes vedma";
+      ". cat cat cat ."
+      ". pink pink green ."
+      ". potions potions potions ."
+      "wolf wolf wolf wolf wolf"
+      "eyes eyes vedma vedma vedma";
 
     grid-template-rows:
-      54.4vw
-      33.1vw
-      53.9vw
-      46vw
+      52vw
+      32vw
+      52vw
+      40vw
       95vw;
   }
 
@@ -90,46 +104,115 @@
     inset: auto;
     width: 100%;
     height: 100%;
+    box-sizing: border-box;
   }
+
+  /* Голова кошки */
 
   .cat-head-block {
     grid-area: cat;
   }
 
+  .cat-head-path {
+    width: 32%;
+  }
+
+  /* Розовая и зелёная плашки */
+
   .pink-block {
     grid-area: pink;
-    padding: 4vw;
+    padding: 1.4vw;
   }
 
   .green-block {
     grid-area: green;
-    padding: 2vw;
+    padding: 1.4vw;
   }
 
   .pink-block p,
   .green-block p {
     font-size: 5.5vw;
+    line-height: 1;
   }
+
+  /* Колбы */
 
   .potions-block {
     grid-area: potions;
   }
 
-  .potions-group img {
-    width: 100vw;
+  .potions-track {
+    width: 200%;
+    height: 100%;
   }
+
+  .potions-track img {
+    flex: 0 0 50%;
+    width: 50%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  /* Волк и луна */
 
   .wolf-block {
     grid-area: wolf;
   }
 
-  .wolf-moon {
+  .wolf-scene-moon {
+    width: 65%;
     filter: blur(2vw);
   }
+
+  .wolf-scene-shape {
+    width: 78%;
+    height: 96%;
+  }
+
+  /* Глаза за решёткой */
 
   .cage-block {
     grid-area: eyes;
   }
+
+  .glowing-eye {
+    filter: blur(1.3vw);
+  }
+
+  .cage-grid {
+    position: absolute;
+    inset: 0;
+    transform: none;
+    background-position: center;
+    background-size: 100% 100%;
+
+    background-image:
+      repeating-linear-gradient(
+        55deg,
+        transparent calc(50% - 13.42vw),
+        transparent calc(50% - 4.07vw),
+        #363636 calc(50% - 4.07vw),
+        #191919 calc(50% - 3.85vw),
+        #191919 calc(50% + 3.63vw),
+        #363636 calc(50% + 3.85vw),
+        transparent calc(50% + 4.07vw),
+        transparent calc(50% + 13.42vw)
+      ),
+      repeating-linear-gradient(
+        -55deg,
+        transparent calc(50% - 13.42vw),
+        transparent calc(50% - 4.07vw),
+        #363636 calc(50% - 4.07vw),
+        #191919 calc(50% - 3.85vw),
+        #191919 calc(50% + 3.63vw),
+        #363636 calc(50% + 3.85vw),
+        transparent calc(50% + 4.07vw),
+        transparent calc(50% + 13.42vw)
+      );
+  }
+
+  /* Ved'ma */
 
   .vedma-block {
     grid-area: vedma;
@@ -139,15 +222,238 @@
     font-size: 14vw;
   }
 
-  .glowing-eye {
-    filter: blur(1.3vw);
-  }
-
-  .cage-grid {
-    background-size: 200% 200%;
-  }
-
   .cage-piece {
     background-size: 200% 200%;
+  }
+
+  /* =========================
+       ТРЕТИЙ ЭКРАН
+    ========================= */
+
+  .third-screen {
+    width: 100%;
+  }
+
+  .third-mechanism {
+    width: 100%;
+    aspect-ratio: 1754 / 858;
+  }
+
+  /* =========================
+       ЧЕТВЁРТЫЙ ЭКРАН
+    ========================= */
+
+  .fourth-screen {
+    width: 100%;
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+  }
+
+  .final-animals {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "bear"
+      "spell"
+      "wolf"
+      "cat";
+
+    grid-template-rows:
+      61vw
+      21.5vw
+      77vw
+      78vw;
+  }
+
+  .final-bear {
+    grid-area: bear;
+  }
+
+  .final-bear img {
+    width: 80%;
+    height: 82%;
+  }
+
+  .final-spell {
+    grid-area: spell;
+    padding: 0.8vw;
+  }
+
+  .spell-text {
+    font-size: 6.2vw;
+    line-height: 1.2;
+  }
+
+  .final-wolf {
+    grid-area: wolf;
+  }
+
+  .final-wolf img {
+    width: 82%;
+    height: 95%;
+  }
+
+  .final-cat {
+    grid-area: cat;
+  }
+
+  .final-cat img {
+    width: 76%;
+    height: 96%;
+  }
+
+  /* =========================
+       КВАДРАТЫ-ДОГОНЯЛКИ
+    ========================= */
+
+  .chase-field {
+    width: 100%;
+    height: 114vw;
+    aspect-ratio: auto;
+  }
+
+  .chase-tile {
+    width: 50%;
+    aspect-ratio: 1;
+  }
+
+  .fourth-screen .chase-field .stars-tile,
+  .fourth-screen .chase-field .bottles-tile {
+    animation-name: mobileContinuousChase;
+  }
+
+  @keyframes mobileContinuousChase {
+    0% {
+      top: 0;
+      left: 0;
+    }
+
+    28.07% {
+      top: 56.14%;
+      left: 0;
+    }
+
+    50% {
+      top: 56.14%;
+      left: 50%;
+    }
+
+    78.07% {
+      top: 0;
+      left: 50%;
+    }
+
+    100% {
+      top: 0;
+      left: 0;
+    }
+  }
+
+  /* =========================
+       РАДУЖНЫЕ СЛЕДЫ
+    ========================= */
+
+  .trail-down,
+  .trail-up {
+    --start-y: 0.4386;
+  }
+
+  .trail-left,
+  .trail-right {
+    height: 43.86%;
+  }
+
+  .fourth-screen .chase-field .tile-trail.trail-down,
+  .fourth-screen .chase-field .tile-trail.trail-up {
+    animation-name: mobileVerticalRainbow;
+  }
+
+  .fourth-screen .chase-field .tile-trail.trail-left,
+  .fourth-screen .chase-field .tile-trail.trail-right {
+    animation-name: mobileHorizontalRainbow;
+  }
+
+  @keyframes mobileVerticalRainbow {
+    0% {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(var(--start-x), var(--start-y));
+    }
+
+    28.07%,
+    40% {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1, 1);
+    }
+
+    98%,
+    100% {
+      opacity: 0;
+      filter: blur(0.7cqw);
+      transform: scale(1, 1);
+    }
+  }
+
+  @keyframes mobileHorizontalRainbow {
+    0% {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(var(--start-x), var(--start-y));
+    }
+
+    21.93%,
+    40% {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1, 1);
+    }
+
+    98%,
+    100% {
+      opacity: 0;
+      filter: blur(0.7cqw);
+      transform: scale(1, 1);
+    }
+  }
+
+  /* Синхронизация серых следов */
+
+  .fourth-screen .trail-gray.trail-down {
+    animation-delay: 0s;
+  }
+
+  .fourth-screen .trail-gray.trail-right {
+    animation-delay: calc(var(--chase-duration) * -0.7193);
+  }
+
+  .fourth-screen .trail-gray.trail-up {
+    animation-delay: calc(var(--chase-duration) * -0.5);
+  }
+
+  .fourth-screen .trail-gray.trail-left {
+    animation-delay: calc(var(--chase-duration) * -0.2193);
+  }
+
+  /* Синхронизация жёлтых следов */
+
+  .fourth-screen .trail-yellow.trail-up {
+    animation-delay: 0s;
+  }
+
+  .fourth-screen .trail-yellow.trail-left {
+    animation-delay: calc(var(--chase-duration) * -0.7193);
+  }
+
+  .fourth-screen .trail-yellow.trail-down {
+    animation-delay: calc(var(--chase-duration) * -0.5);
+  }
+
+  .fourth-screen .trail-yellow.trail-right {
+    animation-delay: calc(var(--chase-duration) * -0.2193);
   }
 }

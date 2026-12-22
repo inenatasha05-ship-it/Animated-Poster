@@ -17,59 +17,62 @@
           <div class="eye eye-right"></div>
         </div>
       </div>
+
       <div class="marquee">
         <div class="marquee-track">
           <span
-            >ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ.　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ.　ЗАБЕГАЙ! НЕ
-            ПОЖАЛЕЕШЬ.　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ.　</span
+            >ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ　ЗАБЕГАЙ! НЕ
+            ПОЖАЛЕЕШЬ　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ　</span
           >
           <span
-            >ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ.　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ.　ЗАБЕГАЙ! НЕ
-            ПОЖАЛЕЕШЬ.　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ.　</span
+            >ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ　ЗАБЕГАЙ! НЕ
+            ПОЖАЛЕЕШЬ　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ　</span
           >
         </div>
       </div>
     </section>
+
     <section class="second-screen">
       <div class="second-grid">
-        <!-- Голова кошки -->
         <div class="cat-head-block">
           <div class="cat-head-path">
             <img src="images/cat-head.png" alt="Кошка" />
           </div>
         </div>
 
-        <!-- Розовая плашка -->
         <div class="pink-block">
           <p>Тайна<br />превращения</p>
         </div>
 
-        <!-- Зелёная плашка -->
         <div class="green-block">
-          <p>Создай новую<br />историю.</p>
+          <p>Создай новую<br />историю</p>
         </div>
 
-        <!-- Колбы -->
         <div class="potions-block">
           <div class="potions-track">
-            <div class="potions-group">
-              <img src="images/potions.png" alt="Зелья" />
-              <img src="images/potions.png" alt="" />
-            </div>
-            <div class="potions-group" aria-hidden="true">
-              <img src="images/potions.png" alt="" />
-              <img src="images/potions.png" alt="" />
-            </div>
+            <img src="images/kolb.png" alt="Колбы с зельями" />
+            <img src="images/kolb.png" alt="" aria-hidden="true" />
           </div>
         </div>
 
-        <!-- Волк и луна -->
         <div class="wolf-block">
-          <div class="wolf-moon"></div>
-          <img class="wolf-silhouette" src="images/wolf.png" alt="Волк" />
+          <svg width="0" height="0" aria-hidden="true">
+            <filter id="wolf-tint">
+              <feFlood class="wolf-ink" result="ink" />
+              <feComposite in="ink" in2="SourceAlpha" operator="in" />
+            </filter>
+          </svg>
+
+          <div class="wolf-scene-moon"></div>
+
+          <img
+            class="wolf-scene-shape"
+            src="images/wolf.png"
+            style="filter: url(#wolf-tint)"
+            alt="Волк"
+          />
         </div>
 
-        <!-- Глаза за решёткой -->
         <div class="cage-block">
           <div class="cage-eyes">
             <div class="glowing-eye"></div>
@@ -78,7 +81,6 @@
           <div class="cage-grid"></div>
         </div>
 
-        <!-- Ved'ma -->
         <div class="vedma-block">
           <div class="cage-piece piece-top"></div>
           <p class="vedma-title">Ved'ma</p>
@@ -86,5 +88,164 @@
         </div>
       </div>
     </section>
+
+    <section class="third-screen">
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-measure" aria-hidden="true"></span>
+            <div class="marquee-words">
+              <span>КАЖДОЕ СУЩЕСТВО ХРАНИТ СВОЮ ТАЙНУ</span>
+              <span>КАЖДОЕ СУЩЕСТВО ХРАНИТ СВОЮ ТАЙНУ</span>
+            </div>
+          </div>
+
+          <div class="marquee-group">
+            <span class="marquee-measure" aria-hidden="true"></span>
+            <div class="marquee-words">
+              <span>КАЖДОЕ СУЩЕСТВО ХРАНИТ СВОЮ ТАЙНУ</span>
+              <span>КАЖДОЕ СУЩЕСТВО ХРАНИТ СВОЮ ТАЙНУ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="third-mechanism">
+        <div class="cage-bar bar-1"></div>
+        <div class="cage-bar bar-2"></div>
+        <div class="cage-bar bar-3"></div>
+        <div class="cage-bar bar-4"></div>
+        <div class="cage-bar bar-5"></div>
+
+        <div class="mechanism-star star-big"></div>
+        <div class="mechanism-star star-small"></div>
+      </div>
+
+      <div class="marquee">
+        <div class="marquee-track third-track-reverse">
+          <div class="marquee-group">
+            <span class="marquee-measure" aria-hidden="true"></span>
+            <div class="marquee-words">
+              <span>НАЙДИ ФОРМУ, БЛИЗКУЮ ТВОЕЙ ДУШЕ</span>
+              <span>НАЙДИ ФОРМУ, БЛИЗКУЮ ТВОЕЙ ДУШЕ</span>
+            </div>
+          </div>
+
+          <div class="marquee-group">
+            <span class="marquee-measure" aria-hidden="true"></span>
+            <div class="marquee-words">
+              <span>НАЙДИ ФОРМУ, БЛИЗКУЮ ТВОЕЙ ДУШЕ</span>
+              <span>НАЙДИ ФОРМУ, БЛИЗКУЮ ТВОЕЙ ДУШЕ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fourth-screen">
+      <div class="final-animals">
+        <div class="final-animal final-bear">
+          <img src="images/bear.png" alt="Медведь" />
+        </div>
+
+        <div class="final-spell" tabindex="0">
+          <p class="spell-text">
+            СТАРИННЫЕ ЗАКЛИНАНИЯ<br />
+            ЖДУТ СВОЕГО ЧАСА
+          </p>
+          <div class="final-mouth"></div>
+        </div>
+
+        <div class="final-animal final-cat">
+          <img src="images/cat.png" alt="Кошка" />
+        </div>
+
+        <div class="final-animal final-wolf">
+          <img src="images/were.png" alt="Оборотень" />
+        </div>
+      </div>
+
+      <div class="chase-field">
+        <div class="tile-trail trail-yellow trail-left"></div>
+        <div class="tile-trail trail-yellow trail-down"></div>
+        <div class="tile-trail trail-yellow trail-right"></div>
+        <div class="tile-trail trail-yellow trail-up"></div>
+
+        <div class="tile-trail trail-gray trail-down"></div>
+        <div class="tile-trail trail-gray trail-right"></div>
+        <div class="tile-trail trail-gray trail-up"></div>
+        <div class="tile-trail trail-gray trail-left"></div>
+
+        <div class="chase-tile stars-tile">
+          <div class="final-star-system">
+            <div class="final-ray-star ray-green"></div>
+            <div class="final-ray-star ray-pink"></div>
+            <div class="final-ray-star ray-yellow"></div>
+          </div>
+
+          <div class="tile-frame">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+
+        <div class="chase-tile bottles-tile">
+          <div class="potion-flask potion-tl">
+            <div class="potion-stem"></div>
+            <div class="potion-body"></div>
+            <div class="potion-dots"></div>
+          </div>
+
+          <div class="potion-flask potion-tr">
+            <div class="potion-stem"></div>
+            <div class="potion-body"></div>
+            <div class="potion-dots"></div>
+          </div>
+
+          <div class="potion-flask potion-bl">
+            <div class="potion-stem"></div>
+            <div class="potion-body"></div>
+            <div class="potion-dots"></div>
+          </div>
+
+          <div class="potion-flask potion-br">
+            <div class="potion-stem"></div>
+            <div class="potion-body"></div>
+            <div class="potion-dots"></div>
+          </div>
+
+          <div class="potion-core-star"></div>
+
+          <div class="tile-frame">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee final-marquee">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-measure" aria-hidden="true"></span>
+          <div class="marquee-words">
+            <span>ТВОЙ НОВЫЙ ОБЛИК УЖЕ БЛИЗКО</span>
+            <span>ТВОЙ НОВЫЙ ОБЛИК УЖЕ БЛИЗКО</span>
+          </div>
+        </div>
+
+        <div class="marquee-group">
+          <span class="marquee-measure" aria-hidden="true"></span>
+          <div class="marquee-words">
+            <span>ТВОЙ НОВЫЙ ОБЛИК УЖЕ БЛИЗКО</span>
+            <span>ТВОЙ НОВЫЙ ОБЛИК УЖЕ БЛИЗКО</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

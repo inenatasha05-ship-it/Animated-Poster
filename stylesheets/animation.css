@@ -127,7 +127,7 @@
 /* Бесконечное движение колб */
 
 .potions-track {
-  animation: potions-run 12s linear infinite;
+  animation: potions-run 6s linear infinite;
 }
 
 @keyframes potions-run {
@@ -140,108 +140,32 @@
   }
 }
 
-/* Скорость смены цветов */
-
 .wolf-block {
-  --wolf-speed: 3s;
-  animation: wolf-background var(--wolf-speed) step-end infinite;
+  animation: wolf-transformation 2s step-end infinite;
 }
 
 .wolf-block:hover {
-  --wolf-speed: 1.5s;
+  animation-duration: 0.5s;
 }
 
-.wolf-moon {
-  animation: moon-colors var(--wolf-speed) step-end infinite;
-}
-
-/* Фон */
-
-@keyframes wolf-background {
-  0% {
-    background-color: #303030;
-  }
-
-  33.333% {
-    background-color: #000000;
-  }
-
-  66.666% {
-    background-color: #ff0000;
-  }
-
+@keyframes wolf-transformation {
+  0%,
   100% {
-    background-color: #303030;
-  }
-}
-
-/* Луна */
-
-@keyframes moon-colors {
-  0% {
-    background-color: #ff0000;
+    --wolf-bg: #303030;
+    --moon-color: #ff0000;
+    --wolf-color: #000000;
   }
 
   33.333% {
-    background-color: #303030;
+    --wolf-bg: #000000;
+    --moon-color: #303030;
+    --wolf-color: #ff0000;
   }
 
   66.666% {
-    background-color: #000000;
-  }
-
-  100% {
-    background-color: #ff0000;
-  }
-}
-
-/* Волк */
-
-/* Цвет фона */
-
-@keyframes wolf-background {
-  0% {
-    background: #292929;
-  }
-
-  33.333% {
-    background: #000000;
-  }
-
-  66.666% {
-    background: #d00000;
-  }
-}
-
-/* Цвет луны */
-
-@keyframes moon-colors {
-  0% {
-    background: #d00000;
-  }
-
-  33.333% {
-    background: #292929;
-  }
-
-  66.666% {
-    background: #000000;
-  }
-}
-
-/* Цвет волка */
-
-@keyframes wolf-colors {
-  0% {
-    background: #000000;
-  }
-
-  33.333% {
-    background: #d00000;
-  }
-
-  66.666% {
-    background: #292929;
+    --wolf-bg: #ff0000;
+    --moon-color: #000000;
+    --wolf-color: #303030;
   }
 }
 
@@ -298,4 +222,679 @@
   50% {
     transform: translateY(-300%);
   }
+}
+.piece-top,
+.piece-bottom {
+  top: 2%;
+  bottom: auto;
+  animation: vedma-cages 3s ease-in-out infinite;
+}
+
+.piece-bottom {
+  animation-delay: -1.5s;
+}
+
+@keyframes vedma-cages {
+  0%,
+  100% {
+    top: 2%;
+  }
+
+  50% {
+    top: 74%;
+  }
+}
+/* БЕГУЩИЕ СТРОКИ */
+
+.third-track {
+  animation: thirdMarquee 12s linear infinite;
+}
+
+.third-track-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes thirdMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* РАЗРУШЕНИЕ И СБОРКА РЕШЁТКИ */
+
+.cage-bar {
+  animation: cageBreak 9s ease-in-out infinite;
+}
+
+.bar-1 {
+  animation-delay: 0s;
+}
+
+.bar-2 {
+  animation-delay: 0.63s;
+}
+
+.bar-3 {
+  animation-delay: 1.26s;
+}
+
+.bar-4 {
+  animation-delay: 1.89s;
+}
+
+.bar-5 {
+  animation-delay: 2.52s;
+}
+
+@keyframes cageBreak {
+  0%,
+  4% {
+    transform: translate(0, 0) rotate(0);
+  }
+
+  10%,
+  45% {
+    transform: translate(var(--move-x), var(--move-y)) rotate(var(--turn));
+  }
+
+  51%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+/* ВРАЩЕНИЕ ШЕСТЕРЁНОК */
+
+.star-big {
+  animation: bigGear 10s linear infinite;
+}
+
+.star-small {
+  animation: smallGear 10s linear infinite;
+}
+
+@keyframes bigGear {
+  from {
+    transform: translate(-50%, -50%) rotate(-6deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(354deg);
+  }
+}
+
+@keyframes smallGear {
+  from {
+    transform: translate(-50%, -50%) rotate(-6deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(-366deg);
+  }
+}
+/* СМЕНА ФОНА ЖИВОТНЫХ */
+
+.final-bear {
+  animation: finalBackground 9s step-end infinite;
+}
+
+.final-cat {
+  animation: finalBackground 9s step-end infinite;
+  animation-delay: -3s;
+}
+
+.final-wolf {
+  animation: finalBackground 9s step-end infinite;
+  animation-delay: -6s;
+}
+
+@keyframes finalBackground {
+  0%,
+  100% {
+    background: #00cc00;
+  }
+
+  33.333% {
+    background: #e5ff40;
+  }
+
+  66.666% {
+    background: #df00ff;
+  }
+}
+
+/* СМЕНА ЦВЕТА ГЛАЗ */
+
+.final-bear img {
+  animation: bearEyes 9s step-end infinite;
+}
+
+.final-cat img {
+  animation: catEyes 9s step-end infinite;
+}
+
+.final-wolf img {
+  animation: wolfEyes 9s step-end infinite;
+}
+
+@keyframes bearEyes {
+  0%,
+  100% {
+    filter: hue-rotate(180deg);
+  }
+
+  33.333% {
+    filter: hue-rotate(0deg);
+  }
+
+  66.666% {
+    filter: hue-rotate(-60deg);
+  }
+}
+
+@keyframes catEyes {
+  0%,
+  100% {
+    filter: hue-rotate(180deg);
+  }
+
+  33.333% {
+    filter: hue-rotate(120deg);
+  }
+
+  66.666% {
+    filter: hue-rotate(0deg);
+  }
+}
+
+@keyframes wolfEyes {
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+
+  33.333% {
+    filter: hue-rotate(240deg);
+  }
+
+  66.666% {
+    filter: hue-rotate(60deg);
+  }
+}
+
+/* ПРЕВРАЩЕНИЕ НАДПИСИ В ПАСТЬ */
+
+.final-spell:hover .spell-text,
+.final-spell:active .spell-text,
+.final-spell:focus-visible .spell-text {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.final-spell:hover .final-mouth,
+.final-spell:active .final-mouth,
+.final-spell:focus-visible .final-mouth {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* ВРАЩЕНИЕ ЗВЁЗД */
+
+.final-star-system {
+  animation: finalOrbit 8s linear infinite;
+}
+
+.final-ray-star {
+  animation: finalStarSpin 4s linear infinite;
+}
+
+@keyframes finalOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes finalStarSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ДВИЖЕНИЕ БУТЫЛОЧЕК */
+
+.final-bottle {
+  animation:
+    bottlePulse 3s ease-in-out infinite,
+    bottleColors 4s step-end infinite;
+
+  animation-delay: 0s, var(--color-delay);
+}
+
+@keyframes bottlePulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-38%);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-54%);
+  }
+}
+
+@keyframes bottleColors {
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+
+  50% {
+    filter: hue-rotate(180deg);
+  }
+}
+
+/* КВАДРАТЫ-ДОГОНЯЛКИ */
+
+.stars-tile {
+  animation: starsChase 20s ease-in-out infinite;
+}
+
+.bottles-tile {
+  animation: bottlesChase 20s ease-in-out infinite;
+}
+
+@keyframes starsChase {
+  0% {
+    top: 0;
+    left: 0;
+  }
+
+  10%,
+  25% {
+    top: 61.15%;
+    left: 0;
+  }
+
+  35%,
+  50% {
+    top: 61.15%;
+    left: 50%;
+  }
+
+  60%,
+  75% {
+    top: 0;
+    left: 50%;
+  }
+
+  85%,
+  100% {
+    top: 0;
+    left: 0;
+  }
+}
+
+@keyframes bottlesChase {
+  0%,
+  10% {
+    top: 0;
+    left: 50%;
+  }
+
+  20%,
+  35% {
+    top: 0;
+    left: 0;
+  }
+
+  45%,
+  60% {
+    top: 61.15%;
+    left: 0;
+  }
+
+  70%,
+  85% {
+    top: 61.15%;
+    left: 50%;
+  }
+
+  95%,
+  100% {
+    top: 0;
+    left: 50%;
+  }
+}
+/* УСКОРЕНИЕ СМЕНЫ ЦВЕТОВ ЖИВОТНЫХ */
+
+.final-bear,
+.final-cat,
+.final-wolf,
+.final-animal img {
+  animation-duration: 2.4s;
+}
+
+.final-cat {
+  animation-delay: -0.8s;
+}
+
+.final-wolf {
+  animation-delay: -1.6s;
+}
+
+/* ДВИЖЕНИЕ И СМЕНА ЦВЕТА КОЛБ */
+
+.final-bottle {
+  animation:
+    newBottlePulse 2.6s ease-in-out infinite,
+    newBottleColors 3s step-end infinite;
+
+  animation-delay: 0s, var(--color-delay);
+  filter: none;
+}
+
+@keyframes newBottlePulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-56%);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-68%);
+  }
+}
+
+@keyframes newBottleColors {
+  0%,
+  100% {
+    --liquid: #df00ff;
+    --bubble: #00cc00;
+  }
+
+  50% {
+    --liquid: #00cc00;
+    --bubble: #df00ff;
+  }
+}
+/* УСКОРЕНИЕ АНИМАЦИИ ЖИВОТНЫХ */
+
+.final-bear,
+.final-cat,
+.final-wolf,
+.final-animal img {
+  animation-duration: 1.8s;
+}
+
+.final-cat {
+  animation-delay: -0.6s;
+}
+
+.final-wolf {
+  animation-delay: -1.2s;
+}
+
+/* АНИМАЦИЯ СЕРОГО СЛЕДА */
+
+.trail-gray {
+  animation: grayTrail 20s ease-in-out infinite;
+}
+
+.trail-gray.trail-down {
+  animation-delay: 0s;
+}
+
+.trail-gray.trail-right {
+  animation-delay: 5s;
+}
+
+.trail-gray.trail-up {
+  animation-delay: 10s;
+}
+
+.trail-gray.trail-left {
+  animation-delay: 15s;
+}
+
+@keyframes grayTrail {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(var(--start-x), var(--start-y));
+  }
+
+  10% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1, 1);
+  }
+
+  20%,
+  100% {
+    opacity: 0;
+    filter: blur(1.2cqw);
+    transform: scale(1, 1);
+  }
+}
+
+/* АНИМАЦИЯ ЖЁЛТОГО СЛЕДА */
+
+.trail-yellow {
+  animation: yellowTrail 20s ease-in-out infinite;
+}
+
+.trail-yellow.trail-left {
+  animation-delay: 2s;
+}
+
+.trail-yellow.trail-down {
+  animation-delay: 7s;
+}
+
+.trail-yellow.trail-right {
+  animation-delay: 12s;
+}
+
+.trail-yellow.trail-up {
+  animation-delay: 17s;
+}
+
+@keyframes yellowTrail {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(var(--start-x), var(--start-y));
+  }
+
+  10%,
+  40% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1, 1);
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+    filter: blur(1.2cqw);
+    transform: scale(1, 1);
+  }
+}
+/* ДВИЖЕНИЕ НОВЫХ КОЛБ */
+
+.potion-flask {
+  animation:
+    potionBreathing 2.6s ease-in-out infinite,
+    potionColorSwap 3s step-end infinite;
+
+  animation-delay: 0s, var(--potion-phase);
+}
+
+@keyframes potionBreathing {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--potion-angle))
+      translateY(-60%);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) rotate(var(--potion-angle))
+      translateY(-69%);
+  }
+}
+
+@keyframes potionColorSwap {
+  0%,
+  100% {
+    --potion-color: #df00ff;
+    --potion-dot: #00cc00;
+  }
+
+  50% {
+    --potion-color: #00cc00;
+    --potion-dot: #df00ff;
+  }
+}
+/* СКОРОСТЬ КВАДРАТОВ */
+
+.chase-field {
+  --chase-duration: 6s;
+}
+
+.stars-tile {
+  animation: continuousChase var(--chase-duration) linear infinite;
+}
+
+.bottles-tile {
+  animation: continuousChase var(--chase-duration) linear infinite;
+  animation-delay: calc(var(--chase-duration) * -0.5);
+}
+
+/* НЕПРЕРЫВНОЕ ДВИЖЕНИЕ */
+
+@keyframes continuousChase {
+  0% {
+    top: 0;
+    left: 0;
+  }
+
+  30.55% {
+    top: 61.15%;
+    left: 0;
+  }
+
+  50% {
+    top: 61.15%;
+    left: 50%;
+  }
+
+  80.55% {
+    top: 0;
+    left: 50%;
+  }
+
+  100% {
+    top: 0;
+    left: 0;
+  }
+}
+
+/* ДОЛГИЕ РАДУЖНЫЕ СЛЕДЫ */
+
+.tile-trail.trail-down,
+.tile-trail.trail-up {
+  animation: verticalRainbow var(--chase-duration) linear infinite;
+}
+
+.tile-trail.trail-left,
+.tile-trail.trail-right {
+  animation: horizontalRainbow var(--chase-duration) linear infinite;
+}
+
+@keyframes verticalRainbow {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(var(--start-x), var(--start-y));
+  }
+
+  30.55%,
+  40% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1, 1);
+  }
+
+  98%,
+  100% {
+    opacity: 0;
+    filter: blur(0.7cqw);
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes horizontalRainbow {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(var(--start-x), var(--start-y));
+  }
+
+  19.45%,
+  40% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1, 1);
+  }
+
+  98%,
+  100% {
+    opacity: 0;
+    filter: blur(0.7cqw);
+    transform: scale(1, 1);
+  }
+}
+
+/* СИНХРОНИЗАЦИЯ СЛЕДОВ */
+
+.trail-gray.trail-down {
+  animation-delay: 0s;
+}
+
+.trail-gray.trail-right {
+  animation-delay: calc(var(--chase-duration) * -0.6945);
+}
+
+.trail-gray.trail-up {
+  animation-delay: calc(var(--chase-duration) * -0.5);
+}
+
+.trail-gray.trail-left {
+  animation-delay: calc(var(--chase-duration) * -0.1945);
+}
+
+.trail-yellow.trail-up {
+  animation-delay: 0s;
+}
+
+.trail-yellow.trail-left {
+  animation-delay: calc(var(--chase-duration) * -0.6945);
+}
+
+.trail-yellow.trail-down {
+  animation-delay: calc(var(--chase-duration) * -0.5);
+}
+
+.trail-yellow.trail-right {
+  animation-delay: calc(var(--chase-duration) * -0.1945);
 }
