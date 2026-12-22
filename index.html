@@ -6,31 +6,19 @@
     <title>Лавка утраченного облика</title>
     <link rel="stylesheet" href="stylesheets/style.css" />
   </head>
-
   <body>
-    <!-- ПЕРВЫЙ ФРЕЙМ -->
-    <main class="poster poster-one">
-      <section class="star-panel">
-        <div class="starburst star-one"></div>
-        <div class="starburst star-two"></div>
-        <div class="starburst star-three"></div>
-      </section>
-
-      <section class="title-block">
-        <div class="title-line line-1">ЛАВКА УТРАЧЕННОГО ОБЛИКА</div>
-        <div class="title-line line-2">ЛАВКА УТРАЧЕННОГО ОБЛИКА</div>
-        <div class="title-line line-3">ЛАВКА УТРАЧЕННОГО ОБЛИКА</div>
-        <div class="title-line line-4">ЛАВКА УТРАЧЕННОГО ОБЛИКА</div>
-        <div class="title-line line-5">ЛАВКА УТРАЧЕННОГО ОБЛИКА</div>
-        <div class="title-line line-6">ЛАВКА УТРАЧЕННОГО ОБЛИКА</div>
-        <div class="title-line line-7">ЛАВКА УТРАЧЕННОГО ОБЛИКА</div>
-        <div class="title-line line-8">ЛАВКА УТРАЧЕННОГО ОБЛИКА</div>
-        <div class="title-line line-9">ЛАВКА УТРАЧЕННОГО ОБЛИКА</div>
-      </section>
-
-      <!-- БЕГУЩАЯ СТРОКА -->
-      <div class="red-banner">
-        <div class="marquee">
+    <section class="first-screen">
+      <div class="hero">
+        <div class="star"></div>
+        <h1 class="hero-title">ЛАВКА<br />УТРАЧЕННОГО<br />ОБЛИКА</h1>
+        <div class="cat">
+          <img src="images/cat.png" alt="Кошка" />
+          <div class="eye eye-left"></div>
+          <div class="eye eye-right"></div>
+        </div>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
           <span
             >ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ.　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ.　ЗАБЕГАЙ! НЕ
             ПОЖАЛЕЕШЬ.　ЗАБЕГАЙ! НЕ ПОЖАЛЕЕШЬ.　</span
@@ -41,39 +29,62 @@
           >
         </div>
       </div>
-    </main>
-
-    <!-- ВТОРОЙ ФРЕЙМ -->
-    <main class="poster poster-two">
-      <section class="cat-running-zone">
-        <div class="cat-runner">
-          <img
-            src="images/cat-head.png"
-            alt="Голова кошечки"
-            class="running-cat"
-          />
+    </section>
+    <section class="second-screen">
+      <div class="second-grid">
+        <!-- Голова кошки -->
+        <div class="cat-head-block">
+          <div class="cat-head-path">
+            <img src="images/cat-head.png" alt="Кошка" />
+          </div>
         </div>
-      </section>
-      <section class="wolf-scene">
-        <svg width="0" height="0">
-          <filter id="wolf-color">
-            <feFlood flood-color="#000000" result="color" />
-            <feComposite in="color" in2="SourceAlpha" operator="in" />
-          </filter>
-        </svg>
 
-        <img src="images/wolf.png" alt="Волк" class="wolf-image" />
-      </section>
-      <section class="pink-story-panel">
-        <div class="story-text">
-          Создай новую<br />
-          историю.
+        <!-- Розовая плашка -->
+        <div class="pink-block">
+          <p>Тайна<br />превращения</p>
         </div>
-      </section>
-      <section class="green-secret-panel">
-        <div class="secret-title">ТАЙНА</div>
-        <div class="secret-subtitle">ПРЕВРАЩЕНИЯ.</div>
-      </section>
-    </main>
+
+        <!-- Зелёная плашка -->
+        <div class="green-block">
+          <p>Создай новую<br />историю.</p>
+        </div>
+
+        <!-- Колбы -->
+        <div class="potions-block">
+          <div class="potions-track">
+            <div class="potions-group">
+              <img src="images/potions.png" alt="Зелья" />
+              <img src="images/potions.png" alt="" />
+            </div>
+            <div class="potions-group" aria-hidden="true">
+              <img src="images/potions.png" alt="" />
+              <img src="images/potions.png" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Волк и луна -->
+        <div class="wolf-block">
+          <div class="wolf-moon"></div>
+          <img class="wolf-silhouette" src="images/wolf.png" alt="Волк" />
+        </div>
+
+        <!-- Глаза за решёткой -->
+        <div class="cage-block">
+          <div class="cage-eyes">
+            <div class="glowing-eye"></div>
+            <div class="glowing-eye"></div>
+          </div>
+          <div class="cage-grid"></div>
+        </div>
+
+        <!-- Ved'ma -->
+        <div class="vedma-block">
+          <div class="cage-piece piece-top"></div>
+          <p class="vedma-title">Ved'ma</p>
+          <div class="cage-piece piece-bottom"></div>
+        </div>
+      </div>
+    </section>
   </body>
 </html>

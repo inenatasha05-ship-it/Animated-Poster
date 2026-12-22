@@ -1,106 +1,101 @@
-*
-  =====================================
-  АНИМАЦИЯ
-  ЗВЁЗД
-  =====================================
-  */
-  .star-one {
-  color: #43ff00;
-  animation: star-one-colors 6s ease-in-out infinite;
+/* Красное свечение названия */
+
+.hero-title:hover {
+  color: #ff0000;
+  text-shadow:
+    0 0 8px #ff0000,
+    0 0 20px #ff0000,
+    0 0 40px #ff0000;
 }
 
-.star-two {
-  color: #d900ff;
-  animation: star-two-colors 6s ease-in-out infinite;
+/* Движение звезды */
+
+.star {
+  animation: star-move 4s ease-in-out infinite;
 }
 
-.star-three {
-  color: #eaff00;
-  animation: star-three-colors 6s ease-in-out infinite;
-}
-
-/* ПЕРВАЯ ЗВЕЗДА */
-
-@keyframes star-one-colors {
+@keyframes star-move {
   0%,
   100% {
-    color: #43ff00;
+    transform: translateX(0);
   }
-  33.33% {
-    color: #eaff00;
-  }
-  66.66% {
-    color: #d900ff;
+
+  50% {
+    transform: translateX(30vw);
   }
 }
 
-/* ВТОРАЯ ЗВЕЗДА */
+/* Моргание кошки */
 
-@keyframes star-two-colors {
+@keyframes blink {
   0%,
   100% {
-    color: #d900ff;
+    transform: scaleY(0);
   }
-  33.33% {
-    color: #43ff00;
-  }
-  66.66% {
-    color: #eaff00;
+
+  50% {
+    transform: scaleY(1);
   }
 }
 
-/* ТРЕТЬЯ ЗВЕЗДА */
+/* Бесконечная бегущая строка */
 
-@keyframes star-three-colors {
+.marquee-track {
+  animation: marquee 12s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* =========================
+   АНИМАЦИИ ВТОРОГО ЭКРАНА
+========================= */
+
+/* Движение головы кошки */
+
+/* Перемещение головы кошки */
+
+.cat-head-path {
+  animation: cat-edge-travel 8s linear infinite;
+}
+
+@keyframes cat-edge-travel {
   0%,
   100% {
-    color: #eaff00;
-  }
-  33.33% {
-    color: #d900ff;
-  }
-  66.66% {
-    color: #43ff00;
-  }
-}
-
-/* =====================================
-   БЕГУЩИЙ КОТ
-===================================== */
-
-.cat-runner {
-  animation: cat-run 12s linear infinite;
-}
-
-.running-cat {
-  animation: cat-spin 4s linear infinite;
-}
-
-@keyframes cat-run {
-  0% {
-    left: -30%;
-    top: 55%;
+    left: 0%;
+    top: 0%;
+    transform: translate(-5%, -5%);
   }
 
-  48% {
+  25% {
     left: 100%;
-    top: 55%;
+    top: 0%;
+    transform: translate(-95%, -5%);
   }
 
   50% {
     left: 100%;
-    top: 5%;
+    top: 100%;
+    transform: translate(-95%, -95%);
   }
 
-  98% {
-    left: -30%;
-    top: 5%;
+  75% {
+    left: 0%;
+    top: 100%;
+    transform: translate(-5%, -95%);
   }
+}
 
-  100% {
-    left: -30%;
-    top: 55%;
-  }
+/* Вращение головы кошки */
+
+.cat-head-path img {
+  animation: cat-spin 2s linear infinite;
 }
 
 @keyframes cat-spin {
@@ -113,24 +108,29 @@
   }
 }
 
-/* =====================================
-   БЕГУЩАЯ СТРОКА
-===================================== */
+/* Инверсия розовой плашки */
 
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-run 10s linear infinite;
+.pink-block:hover,
+.pink-block:active {
+  background: #000000;
+  color: #df00ff;
 }
 
-.marquee span {
-  display: block;
-  flex-shrink: 0;
-  white-space: nowrap;
-  padding-right: 3cqw;
+/* Инверсия зелёной плашки */
+
+.green-block:hover,
+.green-block:active {
+  background: #000000;
+  color: #00cc00;
 }
 
-@keyframes marquee-run {
+/* Бесконечное движение колб */
+
+.potions-track {
+  animation: potions-run 12s linear infinite;
+}
+
+@keyframes potions-run {
   from {
     transform: translateX(0);
   }
@@ -140,138 +140,162 @@
   }
 }
 
-/* =====================================
-   НАВЕДЕНИЕ НА ТИПОГРАФИКУ
-===================================== */
+/* Скорость смены цветов */
 
-.title-line {
-  transition:
-    color 0.25s ease,
-    text-shadow 0.25s ease;
+.wolf-block {
+  --wolf-speed: 3s;
+  animation: wolf-background var(--wolf-speed) step-end infinite;
 }
 
-.title-line:hover {
-  color: #ff2929;
-
-  text-shadow:
-    0 0 7px #ff0000,
-    0 0 16px #ff0000,
-    0 0 28px #ff0000;
+.wolf-block:hover {
+  --wolf-speed: 1.5s;
 }
 
-/* =====================================
-   НАВЕДЕНИЕ НА РОЗОВУЮ ПАНЕЛЬ
-===================================== */
-
-.pink-story-panel {
-  transition: background-color 0.3s ease;
+.wolf-moon {
+  animation: moon-colors var(--wolf-speed) step-end infinite;
 }
 
-.story-text {
-  transition: color 0.3s ease;
-}
+/* Фон */
 
-.pink-story-panel:hover {
-  background-color: #ffffff;
-}
-
-.pink-story-panel:hover .story-text {
-  color: #8500d4;
-}
-
-/* =====================================
-   НАВЕДЕНИЕ НА ЗЕЛЁНУЮ ПАНЕЛЬ
-===================================== */
-
-.green-secret-panel {
-  transition: background-color 0.3s ease;
-}
-
-.secret-title,
-.secret-subtitle {
-  transition: color 0.3s ease;
-}
-
-.green-secret-panel:hover {
-  background-color: #fff;
-}
-
-.green-secret-panel:hover .secret-title,
-.green-secret-panel:hover .secret-subtitle {
-  color: #00d000;
-}
-
-/* =====================================
-   АНИМАЦИЯ ВОЛКА
-===================================== */
-
-.wolf-scene {
-  animation: background-colors 3s steps(1, end) infinite;
-}
-
-.wolf-scene::before {
-  animation: moon-colors 3s steps(1, end) infinite;
-}
-
-#wolf-color feFlood {
-  animation: wolf-colors 3s steps(1, end) infinite;
-}
-
-/* СМЕНА ЦВЕТА ФОНА */
-
-@keyframes background-colors {
-  0%,
-  100% {
+@keyframes wolf-background {
+  0% {
     background-color: #303030;
   }
 
   33.333% {
-    background-color: #ff0000;
+    background-color: #000000;
   }
 
   66.666% {
-    background-color: #000000;
+    background-color: #ff0000;
+  }
+
+  100% {
+    background-color: #303030;
   }
 }
 
-/* СМЕНА ЦВЕТА ЛУНЫ */
+/* Луна */
 
 @keyframes moon-colors {
-  0%,
-  100% {
+  0% {
     background-color: #ff0000;
   }
 
   33.333% {
+    background-color: #303030;
+  }
+
+  66.666% {
     background-color: #000000;
   }
 
-  66.666% {
-    background-color: #303030;
+  100% {
+    background-color: #ff0000;
   }
 }
 
-/* СМЕНА ЦВЕТА ВОЛКА */
+/* Волк */
 
-@keyframes wolf-colors {
-  0%,
-  100% {
-    flood-color: #000000;
+/* Цвет фона */
+
+@keyframes wolf-background {
+  0% {
+    background: #292929;
   }
 
   33.333% {
-    flood-color: #303030;
+    background: #000000;
   }
 
   66.666% {
-    flood-color: #ff0000;
+    background: #d00000;
   }
 }
 
-/* УСКОРЕНИЕ ПРИ НАВЕДЕНИИ */
+/* Цвет луны */
 
-.wolf-scene:hover,
-.wolf-scene:hover::before,
-.wolf-scene:hover .wolf-image {
-  animation-duration: 0.6s;
+@keyframes moon-colors {
+  0% {
+    background: #d00000;
+  }
+
+  33.333% {
+    background: #292929;
+  }
+
+  66.666% {
+    background: #000000;
+  }
+}
+
+/* Цвет волка */
+
+@keyframes wolf-colors {
+  0% {
+    background: #000000;
+  }
+
+  33.333% {
+    background: #d00000;
+  }
+
+  66.666% {
+    background: #292929;
+  }
+}
+
+/* Движение глаз */
+
+.cage-eyes {
+  animation: eyes-move 4s ease-in-out infinite;
+}
+
+@keyframes eyes-move {
+  0%,
+  100% {
+    transform: translateX(-25%);
+  }
+
+  50% {
+    transform: translateX(25%);
+  }
+}
+/* Красное свечение Ved'ma */
+
+.vedma-block:hover .vedma-title,
+.vedma-block:active .vedma-title {
+  color: #ff0000;
+  text-shadow:
+    0 0 8px #ff0000,
+    0 0 20px #ff0000,
+    0 0 40px #ff0000;
+}
+
+/* Движение верхней решётки */
+
+.piece-top {
+  animation: cage-fall 6s ease-in-out infinite;
+}
+
+@keyframes cage-fall {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(300%);
+  }
+}
+
+@keyframes cage-rise {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-300%);
+  }
 }

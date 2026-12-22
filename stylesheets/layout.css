@@ -1,302 +1,505 @@
-font-family: "Inter", sans-serif;
-body {
+.first-screen {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 59.6vw;
   background: #1e1e1e;
+  overflow: hidden;
+}
+
+/* Название лавки */
+
+.hero-title {
+  position: absolute;
+  top: 50%;
+  left: 2.5%;
+  transform: translateY(-50%);
+  z-index: 3;
   font-family: "Inter", sans-serif;
+  font-size: 6vw;
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
 }
 
-/* ОБЩИЕ НАСТРОЙКИ ФРЕЙМОВ */
+/* Многолучевая звезда */
 
-.poster {
-  position: relative;
-  width: 100%;
-  max-width: none;
-  aspect-ratio: 1448 / 1024;
-  margin: 0;
-  overflow: hidden;
-  container-type: inline-size;
-}
-
-/* =====================================
-   ПЕРВЫЙ ФРЕЙМ
-===================================== */
-
-.poster-one {
-  background: #1e1e1e;
-}
-
-/* ЧЁРНАЯ ПАНЕЛЬ */
-
-.star-panel {
+.star {
   position: absolute;
   top: 0;
-  left: 19.75%;
-  width: 60.5%;
-  height: 16.1%;
-  background: #000;
-  border-radius: 0 0 4cqw 4cqw;
+  left: -16%;
+  width: 59.6vw;
+  aspect-ratio: 1;
+  background: #313131;
 
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-}
-
-/* ЗВЁЗДЫ */
-
-.starburst {
-  position: relative;
-  width: 18%;
-  aspect-ratio: 1 / 1;
-  flex-shrink: 0;
-  border-radius: 50%;
-}
-
-/* ОСТРЫЕ ЛУЧИ */
-
-.starburst::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background: repeating-conic-gradient(
-    from 0deg,
-    currentColor 0deg 2.2deg,
-    transparent 2.2deg 10deg
+  clip-path: polygon(
+    50% 0%,
+    53% 32%,
+    65.45% 2.45%,
+    58.17% 33.96%,
+    79.39% 9.55%,
+    62.73% 37.27%,
+    90.45% 20.61%,
+    66.04% 41.83%,
+    97.55% 34.55%,
+    67.78% 47.18%,
+    100% 50%,
+    67.78% 52.82%,
+    97.55% 65.45%,
+    66.04% 58.17%,
+    90.45% 79.39%,
+    62.73% 62.73%,
+    79.39% 90.45%,
+    58.17% 66.04%,
+    65.45% 97.55%,
+    52.82% 67.78%,
+    50% 100%,
+    47.18% 67.78%,
+    34.55% 97.55%,
+    41.83% 66.04%,
+    20.61% 90.45%,
+    37.27% 62.73%,
+    9.55% 79.39%,
+    33.96% 58.17%,
+    2.45% 65.45%,
+    32.22% 52.82%,
+    0% 50%,
+    32.22% 47.18%,
+    2.45% 34.55%,
+    33.96% 41.83%,
+    9.55% 20.61%,
+    37.27% 37.27%,
+    20.61% 9.55%,
+    41.83% 33.96%,
+    34.55% 2.45%,
+    47.18% 32.22%
   );
-
-  clip-path: circle(50% at 50% 50%);
-
-  -webkit-mask: radial-gradient(circle, transparent 0 25%, #000 27% 100%);
-
-  mask: radial-gradient(circle, transparent 0 25%, #000 27% 100%);
 }
 
-/* КРУГЛЫЕ ЦЕНТРЫ */
+/* Кошка */
 
-.starburst::after {
-  content: "";
+.cat {
   position: absolute;
-  width: 46%;
-  height: 46%;
-  top: 27%;
-  left: 27%;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 12px currentColor;
-}
-
-/* ПОВТОРЯЮЩАЯСЯ ТИПОГРАФИКА */
-
-.title-block {
-  position: absolute;
-  top: 16.1%;
-  bottom: 15.7%;
-  left: 0;
-  width: 100%;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.15%;
-}
-
-.title-line {
-  width: 100%;
-  text-align: center;
-  white-space: nowrap;
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-}
-
-/* РАЗМЕРЫ ДЕВЯТИ СТРОК */
-
-.line-1 {
-  font-size: 3.35cqw;
-}
-.line-2 {
-  font-size: 3.8cqw;
-}
-.line-3 {
-  font-size: 4.45cqw;
-}
-.line-4 {
-  font-size: 4.85cqw;
-}
-.line-5 {
-  font-size: 5.55cqw;
-}
-.line-6 {
-  font-size: 4.85cqw;
-}
-.line-7 {
-  font-size: 4.25cqw;
-}
-.line-8 {
-  font-size: 3.8cqw;
-}
-.line-9 {
-  font-size: 3.35cqw;
-}
-
-/* КРАСНАЯ ПЛАШКА */
-
-.red-banner {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 100%;
-  height: 15.7%;
-  transform: translateX(-50%);
-  background: #bd0800;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-.red-banner span {
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 6.8cqw;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-/* =====================================
-   ВТОРОЙ ФРЕЙМ
-===================================== */
-
-.poster-two {
-  background: #202020;
-}
-
-.cat-running-zone {
-  position: absolute;
-  top: 0;
-  left: 0;
+  right: 0;
+  top: 5%;
   width: 50%;
-  height: 40%;
-  background: #e5ff32;
-  overflow: hidden;
+  height: 95%;
+  z-index: 2;
 }
 
-.cat-runner {
-  position: absolute;
-  top: 55%;
-  left: -30%;
-  width: 32%;
-  aspect-ratio: 1 / 1;
-}
-
-.running-cat {
-  display: block;
+.cat img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transform-origin: center center;
+  image-rendering: pixelated;
 }
 
-.pink-story-panel {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 27.2%;
-  height: 23.4%;
-  background: #d500f0;
+/* Моргание */
 
+.eye {
+  position: absolute;
+  background: #000000;
+  width: 12%;
+  height: 7%;
+  transform: scaleY(0);
+  transform-origin: center;
+}
+
+.eye-left {
+  left: 30%;
+  top: 40%;
+}
+
+.eye-right {
+  left: 58%;
+  top: 40%;
+}
+
+/* Красная бегущая строка */
+
+.marquee {
+  width: 100%;
+  background: #b40904;
+  overflow: hidden;
+  padding: 0.8vw 0;
+}
+
+.marquee-track {
   display: flex;
-  align-items: center;
-  padding: 0.7cqw;
+  width: max-content;
+  gap: 0;
 }
 
-.story-text {
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 3.7cqw;
+.marquee-track span {
+  display: block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: #ffffff;
+  font-size: 3vw;
   font-weight: 400;
-  line-height: 1.2;
+}
+/* =========================
+   ВТОРОЙ ЭКРАН
+========================= */
+
+.second-screen {
+  width: 100%;
+  overflow: hidden;
 }
 
-.green-secret-panel {
+.second-grid {
+  position: relative;
+  width: 100%;
+  height: 70.72vw;
+  background: #000000;
+}
+
+.second-grid > div {
   position: absolute;
+  overflow: hidden;
+}
+
+/* Жёлтый блок с головой кошки */
+
+.cat-head-block {
   top: 0;
-  left: 77.2%;
-  width: 22.8%;
+  left: 0;
+  width: 50%;
+  height: 38.5%;
+  background: #e5ff40;
+  overflow: hidden;
+}
+
+.cat-head-path {
+  position: absolute;
+  width: 32%;
+  aspect-ratio: 1;
+}
+
+.cat-head-path img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Розовая плашка */
+
+.pink-block {
+  top: 38.5%;
+  left: 0;
+  width: 27.15%;
   height: 23.4%;
-  background: #00d000;
+  background: #df00ff;
+  color: #000000;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 2vw 2.5vw;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.pink-block p {
+  text-align: right;
+  font-size: 2.8vw;
+  line-height: 1;
+  font-weight: 400;
+}
+
+/* Зелёная плашка */
+
+.green-block {
+  top: 38.5%;
+  left: 27.15%;
+  width: 22.85%;
+  height: 23.4%;
+  background: #00cc00;
+  color: #000000;
+  padding: 0.7vw;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.green-block p {
+  font-size: 2.8vw;
+  line-height: 1;
+  font-weight: 400;
+}
+
+/* Блок с колбами */
+
+.potions-block {
+  top: 61.9%;
+  left: 0;
+  width: 50%;
+  height: 38.1%;
+  background: #e5ff40;
+}
+
+.potions-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+
+.potions-group {
+  display: flex;
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.potions-group img {
+  width: 50vw;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  flex-shrink: 0;
+}
+
+/* Волк */
+
+.wolf-block {
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 32.5%;
+  background: #292929;
+}
+
+.wolf-moon {
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+  top: -50%;
+  right: -7%;
+  border-radius: 50%;
+  background: #d00000;
+  filter: blur(1vw);
+}
+
+@keyframes wolf-colors {
+  0%,
+  100% {
+    filter: brightness(0);
+  }
+
+  33.333% {
+    filter: brightness(0) saturate(100%) invert(15%) sepia(100%)
+      saturate(10000%);
+  }
+
+  66.666% {
+    filter: brightness(0) invert(18.82%);
+  }
+}
+
+/* Глаза за решёткой */
+
+.cage-block {
+  top: 32.5%;
+  left: 50%;
+  width: 21.6%;
+  height: 67.5%;
+  background: #000000;
+}
+
+.cage-eyes {
+  position: absolute;
+  top: 10%;
+  left: 25%;
+  width: 50%;
+  height: 80%;
 
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding: 0.8cqw 1.4cqw;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.secret-title {
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 4.4cqw;
-  font-weight: 400;
-  line-height: 1.15;
-  white-space: nowrap;
-  text-align: center;
-  width: 100%;
-  transform: translateX(-1.2cqw);
-}
-
-.secret-subtitle {
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 2.75cqw;
-  font-weight: 400;
-  line-height: 1.3;
-  white-space: nowrap;
-  text-align: center;
-  width: 100%;
-  transform: translateX(-1.2cqw);
-}
-
-/* =====================================
-   ТРЕТИЙ ФРЕЙМ
-===================================== */
-
-.poster-three {
+.glowing-eye {
   position: relative;
-  background-color: #303030;
-  overflow: hidden;
+  width: 80%;
+  height: 43%;
 }
 
-.wolf-scene {
-  position: absolute;
-  left: 0;
-  top: 40%;
-  width: 50%;
-  height: 34%;
-  background-color: #303030;
-  overflow: hidden;
-}
+/* Жёлтая миндалевидная форма */
 
-.wolf-scene::before {
+.glowing-eye::before {
   content: "";
   position: absolute;
-  width: 60%;
-  aspect-ratio: 1;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 100%;
+
+  background: #e5ff40;
+
   border-radius: 50%;
-  background: #ff0000;
-  filter: blur(12px);
-  right: -8%;
-  top: -30%;
+
+  clip-path: shape(
+    from 50% 0%,
+    curve to 50% 100% with 150% 50%,
+    curve to 50% 0% with -50% 50%,
+    close
+  );
+
+  filter: blur(0.9vw);
 }
 
-.wolf-image {
+/* Круглый красный зрачок */
+
+.glowing-eye::after {
+  content: "";
   position: absolute;
-  width: 72%;
-  height: auto;
-  left: 0;
-  bottom: -6%;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ff0000;
+
+  filter: blur(0.8vw);
+  box-shadow: 0 0 1vw #ff4500;
+}
+
+/* Большая решётка */
+
+.cage-grid {
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  filter: url(#wolf-color);
+
+  background-image:
+    repeating-linear-gradient(
+      55deg,
+      transparent 0,
+      transparent 8.5vw,
+      #363636 8.5vw,
+      #191919 8.6vw,
+      #191919 12vw,
+      #363636 12.1vw,
+      transparent 12.2vw
+    ),
+    repeating-linear-gradient(
+      -55deg,
+      transparent 0,
+      transparent 8.5vw,
+      #363636 8.5vw,
+      #191919 8.6vw,
+      #191919 12vw,
+      #363636 12.1vw,
+      transparent 12.2vw
+    );
+
+  pointer-events: none;
+}
+
+/* Блок Ved'ma */
+
+.vedma-block {
+  top: 32.5%;
+  right: 0;
+  width: 28.4%;
+  height: 67.5%;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vedma-title {
+  position: relative;
+  z-index: 3;
+  writing-mode: vertical-rl;
+  font-size: 7vw;
+  font-weight: 400;
+  color: #00cc00;
+  text-shadow: 0 0 0.3vw #00cc00;
+  transition:
+    color 0.3s,
+    text-shadow 0.3s;
+}
+
+/* Маленькие решётки */
+
+.cage-piece {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 26%;
+  z-index: 2;
+
+  background-image:
+    repeating-linear-gradient(
+      55deg,
+      transparent 0,
+      transparent 2vw,
+      #363636 2vw,
+      #191919 2.08vw,
+      #191919 3.1vw,
+      #363636 3.18vw,
+      transparent 3.25vw
+    ),
+    repeating-linear-gradient(
+      -55deg,
+      transparent 0,
+      transparent 2vw,
+      #363636 2vw,
+      #191919 2.08vw,
+      #191919 3.1vw,
+      #363636 3.18vw,
+      transparent 3.25vw
+    );
+
+  clip-path: polygon(
+    0 45%,
+    15% 0,
+    33% 45%,
+    50% 0,
+    67% 45%,
+    85% 0,
+    100% 45%,
+    85% 100%,
+    67% 55%,
+    50% 100%,
+    33% 55%,
+    15% 100%
+  );
+
+  pointer-events: none;
+}
+
+.piece-top {
+  top: 0;
+}
+
+.piece-bottom {
+  bottom: 0;
+}
+.cage-piece {
+  left: 2%;
+  width: 96%;
+  height: 24%;
+}
+
+.piece-top {
+  top: 2%;
+}
+
+.piece-bottom {
+  bottom: 2%;
 }

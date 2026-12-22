@@ -1,4 +1,153 @@
-/* АДАПТИВНАЯ ВЁРСТКА */
+/* Планшет */
 
-/* Адаптивы будут добавлены
-   после подготовки мобильных макетов */
+@media (max-width: 1024px) {
+  .hero {
+    height: 70vw;
+  }
+
+  .hero-title {
+    font-size: 9vw;
+  }
+
+  .cat {
+    width: 55%;
+  }
+}
+
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+  .hero {
+    height: 100vw;
+  }
+
+  .hero-title {
+    top: 4%;
+    left: 3.5%;
+    transform: none;
+    font-size: 7.5vw;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .star {
+    width: 100%;
+    top: 8%;
+    left: 0;
+  }
+
+  .cat {
+    width: 58%;
+    height: 70%;
+    top: auto;
+    bottom: 0;
+    right: 21%;
+  }
+
+  .cat img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .marquee {
+    padding: 2vw 0;
+  }
+
+  .marquee-track span {
+    font-size: 6vw;
+  }
+}
+/* =========================
+   АДАПТИВ ВТОРОГО ЭКРАНА
+========================= */
+
+@media (max-width: 600px) {
+  .second-grid {
+    height: auto;
+    display: grid;
+
+    grid-template-columns: 54% 46%;
+
+    grid-template-areas:
+      "cat cat"
+      "pink green"
+      "potions potions"
+      "wolf wolf"
+      "eyes vedma";
+
+    grid-template-rows:
+      54.4vw
+      33.1vw
+      53.9vw
+      46vw
+      95vw;
+  }
+
+  .second-grid > div {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cat-head-block {
+    grid-area: cat;
+  }
+
+  .pink-block {
+    grid-area: pink;
+    padding: 4vw;
+  }
+
+  .green-block {
+    grid-area: green;
+    padding: 2vw;
+  }
+
+  .pink-block p,
+  .green-block p {
+    font-size: 5.5vw;
+  }
+
+  .potions-block {
+    grid-area: potions;
+  }
+
+  .potions-group img {
+    width: 100vw;
+  }
+
+  .wolf-block {
+    grid-area: wolf;
+  }
+
+  .wolf-moon {
+    filter: blur(2vw);
+  }
+
+  .cage-block {
+    grid-area: eyes;
+  }
+
+  .vedma-block {
+    grid-area: vedma;
+  }
+
+  .vedma-title {
+    font-size: 14vw;
+  }
+
+  .glowing-eye {
+    filter: blur(1.3vw);
+  }
+
+  .cage-grid {
+    background-size: 200% 200%;
+  }
+
+  .cage-piece {
+    background-size: 200% 200%;
+  }
+}
